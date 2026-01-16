@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс по наращиванию ресниц в Пльзене | Dory Lashes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2d2d2d;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-highlight {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #2d2d2d;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        /* Program Section */
+        .program {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .program-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .program-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .program-item:hover {
+            border-left-width: 8px;
+            transform: translateX(5px);
+        }
+
+        .program-item h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .pricing-card {
+            background: white;
+            color: #2d2d2d;
+            padding: 50px 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .price {
+            font-size: 56px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .price-period {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .benefits-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .benefits-list li::before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            background: #e9ecef;
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 16px;
+            transition: transform 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #2d2d2d;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2d2d2d;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-highlight {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .price {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">✨ Dory Lashes</div>
+            <ul class="nav-links">
+                <li><a href="#features">О курсе</a></li>
+                <li><a href="#program">Программа</a></li>
+                <li><a href="#pricing">Цена</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Курс по наращиванию ресниц</h1>
+            <p class="hero-highlight">ВСЕГО ЗА 4 ДНЯ - ОТ НОВИЧКА ДО МАСТЕРА</p>
+            <p>Освой востребованную профессию в Пльзене, Чехия</p>
+            <a href="#contact" class="cta-button">Записаться на курс</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Что вы получите</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Теория + Практика</h3>
+                    <p>Работа с клеем, материалами и безопасностью. Отработка на манекене + 4 модели</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Все техники</h3>
+                    <p>Классика (1D), 2D-3D объемы, Wet Effect. Эффекты: лисий, кукольный, стрелка</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📜</div>
+                    <h3>Сертификат</h3>
+                    <p>Официальный сертификат о прохождении курса по наращиванию ресниц</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Стартовый набор</h3>
+                    <p>Профессиональный набор для работы в подарок - начни зарабатывать сразу!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h3>Методичка</h3>
+                    <p>Подробная методичка со всеми материалами курса для самостоятельного изучения</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Старт карьеры</h3>
+                    <p>Соцсети, поиск клиентов, прайс - всё для успешного начала вашего бизнеса</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Поддержка</h3>
+                    <p>Постоянная поддержка после обучения - вы не останетесь один на один с вопросами</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Моделирование</h3>
+                    <p>Основы моделирования ресниц - создавайте идеальные эффекты для любого взгляда</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="program" class="program">
+        <div class="container">
+            <h2 class="section-title">Программа курса (4 дня)</h2>
+            <div class="program-list">
+                <div class="program-item">
+                    <h3>День 1: Основы</h3>
+                    <p>Теория: строение глаза, работа с клеем, материалами и безопасностью. Отработка на манекене. Основы моделирования ресниц.</p>
+                </div>
+                <div class="program-item">
+                    <h3>День 2: Классика</h3>
+                    <p>Техника классического наращивания (1D). Практика на моделях. Постановка руки, скорость, симметрия.</p>
+                </div>
+                <div class="program-item">
+                    <h3>День 3: Объёмы</h3>
+                    <p>2D, 3D объёмы, Wet Effect. Формирование пучков. Эффекты: лисий, кукольный, стрелка, мокрый. Практика на моделях.</p>
+                </div>
+                <div class="program-item">
+                    <h3>День 4: Финал</h3>
+                    <p>Завершающая практика на моделях. Отработка всех техник. Экзамен. Старт карьеры: соцсети, поиск клиентов, прайс.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Стоимость обучения</h2>
+            <div class="pricing-card">
+                <h3>Полный курс - 4 дня</h3>
+                <div class="price">15 000 Kč</div>
+                <p class="price-period">Оплата полностью</p>
+                <ul class="benefits-list">
+                    <li>4 дня интенсивного обучения</li>
+                    <li>Теория + отработка на манекене</li>
+                    <li>Практика на 4 моделях</li>
+                    <li>Все техники: классика, 2D-3D, Wet Effect</li>
+                    <li>Все эффекты: лисий, кукольный, стрелка, мокрый</li>
+                    <li>Сертификат о прохождении курса</li>
+                    <li>Стартовый набор для работы в подарок</li>
+                    <li>Подробная методичка</li>
+                    <li>Помощь в старте карьеры</li>
+                    <li>Поддержка после обучения</li>
+                </ul>
+                <a href="#contact" class="cta-button">Забронировать место</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Наши работы</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/855kzM3g/IMAGE_2026_01_16_11_58_20.jpg" alt="Работа 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/1XvcDThk/IMAGE_2026_01_16_11_58_23.jpg" alt="Работа 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/jSp66PmD/IMAGE_2026_01_16_11_58_22.jpg" alt="Работа 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/zDhvbSB4/IMAGE_2026_01_16_11_58_17.jpg" alt="Работа 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Записаться на курс</h2>
+            <div class="contact-info">
+                <p>📍 Пльзень (Plzeň), Чехия</p>
+                <p>📞 <a href="tel:+420776088654">+420 776 088 654</a></p>
+                <p>📧 <a href="mailto:dorinaborka7@gmail.com">dorinaborka7@gmail.com</a></p>
+                <p>📱 Instagram: <a href="https://www.instagram.com/dory_lashes_plzen" target="_blank">@dory_lashes_plzen</a></p>
+            </div>
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Комментарий</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Напишите ваш вопрос или пожелания..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dory Lashes Plzeň. Все права защищены.</p>
+            <p>📞 +420 776 088 654 | 📧 dorinaborka7@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Формируем сообщение для WhatsApp
+            const whatsappMessage = `Здравствуйте! Хочу записаться на курс по наращиванию ресниц.
+
+Имя: ${formData.name}
+Телефон: ${formData.phone}
+Email: ${formData.email}
+Комментарий: ${formData.message || 'Не указан'}`;
+            
+            // Открываем WhatsApp с готовым сообщением
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            window.open(`https://wa.me/380935665790?text=${encodedMessage}`, '_blank');
+            
+            // Очищаем форму
+            e.target.reset();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
